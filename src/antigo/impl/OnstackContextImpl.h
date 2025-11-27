@@ -118,8 +118,9 @@ public:
   }
 
   void AddPtr(const void* ptr) {
-    static_assert(sizeof(const void*) == sizeof(uint64_t));
-    AddUnsigned(reinterpret_cast<uint64_t>(ptr));
+    static_assert(sizeof(const void*) <= sizeof(uint64_t));
+    static_assert(sizeof(const void*) == sizeof(size_t));
+    AddUnsigned(reinterpret_cast<size_t>(ptr));
   }
 
   void AddUnsigned(uint64_t val) {
